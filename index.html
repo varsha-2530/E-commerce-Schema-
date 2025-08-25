@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Schema Presentation</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .slide {
+            height: 90vh;
+            width: 80vw;
+            max-width: 1200px;
+            min-height: 600px;
+            background-color: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Slide 1: Title Slide -->
+    <div class="slide">
+        <h1 class="text-6xl font-extrabold text-gray-800 mb-4">E-commerce Mongoose Schema</h1>
+        <p class="text-2xl text-gray-500">A presentation overview of the database structure.</p>
+    </div>
+
+    <!-- Slide 2: User Schema -->
+    <div class="slide hidden">
+        <h2 class="text-4xl font-bold text-gray-700 mb-8">User Schema</h2>
+        <ul class="space-y-4 text-xl text-gray-600 list-none">
+            <li><strong class="text-blue-600">_id</strong> (PRIMARY KEY)</li>
+            <li><strong>username:</strong> String, Required</li>
+            <li><strong>email:</strong> String, Required, UNIQUE</li>
+            <li><strong>password:</strong> String, Required</li>
+            <li><strong>phone:</strong> String, Required</li>
+            <li><strong class="text-purple-600">address_details:</strong> Array of Ref: 'Address'</li>
+            <li><strong class="text-purple-600">shopping_cart:</strong> Array of Ref: 'CartProduct'</li>
+            <li><strong class="text-purple-600">order_History:</strong> Array of Ref: 'Order'</li>
+        </ul>
+    </div>
+
+    <!-- Slide 3: Product Schema -->
+    <div class="slide hidden">
+        <h2 class="text-4xl font-bold text-gray-700 mb-8">Product Schema</h2>
+        <ul class="space-y-4 text-xl text-gray-600 list-none">
+            <li><strong class="text-blue-600">_id</strong> (PRIMARY KEY)</li>
+            <li><strong>name:</strong> String, Required</li>
+            <li><strong>description:</strong> String</li>
+            <li><strong>price:</strong> Number, Required</li>
+            <li><strong>stock_quantity:</strong> Number</li>
+            <li><strong class="text-purple-600">category:</strong> Ref: 'Category'</li>
+        </ul>
+    </div>
+
+    <!-- Slide 4: Order & Other Schemas -->
+    <div class="slide hidden">
+        <h2 class="text-4xl font-bold text-gray-700 mb-8">Order, Review, and More</h2>
+        <div class="flex flex-col md:flex-row space-y-8 md:space-y-0 md:space-x-8 w-full">
+            <div class="flex-1 text-left">
+                <h3 class="text-2xl font-bold mb-4">Order</h3>
+                <ul class="space-y-2 text-base text-gray-600 list-none">
+                    <li><strong class="text-blue-600">_id</strong> (PK)</li>
+                    <li><strong class="text-purple-600">user:</strong> Ref: 'User'</li>
+                    <li><strong class="text-purple-600">products:</strong> Array of Ref: 'OrderProduct'</li>
+                </ul>
+                <h3 class="text-2xl font-bold mt-6 mb-4">Review</h3>
+                <ul class="space-y-2 text-base text-gray-600 list-none">
+                    <li><strong class="text-blue-600">_id</strong> (PK)</li>
+                    <li><strong class="text-purple-600">user:</strong> Ref: 'User'</li>
+                    <li><strong class="text-purple-600">product:</strong> Ref: 'Product'</li>
+                </ul>
+            </div>
+            <div class="flex-1 text-left">
+                <h3 class="text-2xl font-bold mb-4">Category</h3>
+                <ul class="space-y-2 text-base text-gray-600 list-none">
+                    <li><strong class="text-blue-600">_id</strong> (PK)</li>
+                    <li><strong>name:</strong> String</li>
+                </ul>
+                <h3 class="text-2xl font-bold mt-6 mb-4">Address</h3>
+                <ul class="space-y-2 text-base text-gray-600 list-none">
+                    <li><strong class="text-blue-600">_id</strong> (PK)</li>
+                    <li><strong>street:</strong> String</li>
+                    <li><strong>city:</strong> String</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        // Function to show the current slide and hide others
+        function showSlide(n) {
+            slides.forEach((slide) => slide.classList.add('hidden'));
+            slides[n].classList.remove('hidden');
+        }
+
+        // Event listener for keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            } else if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        // Initial call to show the first slide
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
